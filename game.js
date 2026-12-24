@@ -1,6 +1,6 @@
 // "Catch the bad row": opened from the pixel computer in Hobbies, and loaded only then.
 {
-  const NAMES = ['Canvas Tote', 'Desk Lamp', 'Cold Brew', 'Trail Cap', 'Wool Socks', 'Mug Set'];
+  const NAMES = ['Nasi Lemak', 'Teh Tarik', 'Kaya Toast', 'Roti Canai', 'Batik Shirt', 'Kopi Peng'];
   const BAD = ['abc', '-5.00', 'N/A', 'free', '??'];
   const SECONDS = 20;
   const TUNE = [220, 330, 440, 330, 262, 392, 523, 392, 175, 262, 349, 262, 196, 294, 392, 294]; // Hz, looped
