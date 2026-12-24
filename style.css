@@ -19,11 +19,11 @@ p{max-width:40rem;margin-bottom:.75rem}dt{font-weight:800;font-size:1.25rem;line
 main{display:grid;grid-template-columns:1fr 1fr}main>section{grid-column:1/-1}#qualifications{grid-column:1;padding-right:2.5rem}#achievements{grid-column:2;padding-left:2.5rem}}
 @media(min-width:62rem){article{display:grid;grid-template-columns:1.25fr 1fr;column-gap:3rem;align-content:start}article>*{grid-column:2}article>:first-child{grid-column:1;grid-row:1/9}h3{margin-top:0}}
 /* Hobby pictures move while they have the play class: see the script in index.html */
-#hobbies li{--n:infinite}@media(hover:none){#hobbies li{--n:3}}#hobbies svg{overflow:visible}.ready,.punch{opacity:0}
+#hobbies svg{overflow:visible}.ready,.punch{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-#hobbies .play .lift{animation:lift 1.1s ease-in-out var(--n)}
-#hobbies .play .idle{animation:hide 1.2s step-end var(--n)}#hobbies .play .ready{animation:ready 1.2s step-end var(--n)}#hobbies .play .punch{animation:punch 1.2s step-end var(--n)}
-#hobbies .play .jump{animation:jump .8s ease-out var(--n)}}
+#hobbies .play .lift{animation:lift 1s ease-in-out infinite}
+#hobbies .play .idle{animation:hide 1s step-end infinite}#hobbies .play .ready{animation:ready 1s step-end infinite}#hobbies .play .punch{animation:punch 1s step-end infinite}
+#hobbies .play .jump{animation:jump 1s ease-out infinite}}
 @keyframes lift{50%{transform:translateY(-1.75rem)}}
 @keyframes ready{0%,75%{opacity:1}40%{opacity:0}}
 @keyframes punch{0%,75%{opacity:0}40%{opacity:1}}

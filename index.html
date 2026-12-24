@@ -118,16 +118,18 @@
     </section>
   </main>
 <script>
-// Hobby pictures: play while hovered with a mouse; on touch screens, play when scrolled into view or tapped.
+// Hobby pictures: play while hovered with a mouse. On touch screens, play one after another
+// for 3 seconds each when scrolled into view; tapping one plays it again.
 {
-  const play = li => { li.classList.remove('play'); void li.offsetWidth; li.classList.add('play'); };
-  const stop = li => li.classList.remove('play');
-  const items = document.querySelectorAll('#hobbies li');
+  const items = [...document.querySelectorAll('#hobbies li')];
+  let timer;
+  const only = li => { clearTimeout(timer); items.forEach(i => i.classList.toggle('play', i === li)); };
+  const from = n => { only(items[n]); if (items[n]) timer = setTimeout(from, 3000, n + 1); };
   if (matchMedia('(hover: hover)').matches) {
-    items.forEach(li => { li.onmouseenter = () => play(li); li.onmouseleave = () => stop(li); });
+    items.forEach(li => { li.onmouseenter = () => only(li); li.onmouseleave = () => only(); });
   } else {
-    const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)), { threshold: 0.6 });
-    items.forEach(li => { seen.observe(li); li.onclick = () => play(li); });
+    new IntersectionObserver(([e]) => e.isIntersecting ? from(0) : only(), { threshold: 0.6 }).observe(document.querySelector('#hobbies ul'));
+    items.forEach(li => { li.onclick = () => { only(); void li.offsetWidth; only(li); timer = setTimeout(only, 3000); }; });
   }
 }
 </script>
