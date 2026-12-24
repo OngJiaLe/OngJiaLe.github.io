@@ -35,7 +35,7 @@
   const sounds = {
     caught: () => { beep(660, 660, 0.08, 'square', 0.08); beep(990, 990, 0.14, 'square', 0.08, 0.08); },
     blocked: () => beep(150, 90, 0.25, 'sawtooth', 0.12),
-    slipped: () => beep(400, 120, 0.35, 'triangle', 0.2),
+    slipped: () => { beep(330, 330, 0.1, 'square', 0.08); beep(220, 220, 0.2, 'square', 0.08, 0.1); }, // caught, but falling
     end: () => [523, 659, 784, 1047].forEach((hz, i) => beep(hz, hz, 0.2, 'square', 0.07, 0.2 + i * 0.12)),
   };
 
@@ -60,7 +60,7 @@
     el.innerHTML = `<span>${pick(NAMES)}</span><span>${bad ? pick(BAD) : (5 + Math.random() * 90).toFixed(2)}</span>`;
     el.style.width = `calc(${100 / lanes}% - .5rem)`;
     el.style.left = `calc(${Math.floor(Math.random() * lanes) * 100 / lanes}% + .25rem)`;
-    const hit = () => { if (!rows.includes(row)) return; bad ? caught++ : blocked++; sounds[bad ? 'caught' : 'blocked'](); remove(row); showScore(); };
+    const hit = () => { if (row.missed || !rows.includes(row)) return; bad ? caught++ : blocked++; sounds[bad ? 'caught' : 'blocked'](); remove(row); showScore(); };
     el.onpointerdown = hit;
     el.onclick = hit; // keyboard
     board.append(el);
@@ -87,7 +87,9 @@
     for (const row of rows) {
       row.y += (110 + 90 * time / SECONDS) * step;
       row.el.style.transform = `translateY(${row.y}px)`;
-      if (row.y > board.clientHeight) { if (row.bad) { slipped++; sounds.slipped(); } remove(row); }
+      // A bad row counts as missed when it is half in the database, so the sound matches what you see
+      if (row.bad && !row.missed && row.y > board.clientHeight - row.el.offsetHeight / 2) { row.missed = true; slipped++; sounds.slipped(); }
+      if (row.y > board.clientHeight) remove(row);
     }
     showScore();
     frame = requestAnimationFrame(tick);
