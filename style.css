@@ -115,6 +115,26 @@ article + article { margin-top: 4rem; }
 #hobbies span { min-height: 2.6em; }
 .ready, .punch { opacity: 0; }
 
+/* Game: see game.js */
+button { font: inherit; font-weight: 700; color: var(--ink); background: var(--coral); border: 0; border-radius: .4rem; padding: .4rem 1rem; cursor: pointer; }
+button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#open-game { width: 100%; max-width: 10rem; margin-top: auto; padding: 0; background: none; color: inherit; }
+#hobbies li:has(#open-game) { cursor: pointer; }
+html:has(#game[open]) { overflow: hidden; }
+#game { width: min(38rem, 100vw - 1.5rem); height: min(40rem, 100dvh - 1.5rem); padding: 1.25rem; border: 0; border-radius: .6rem; background: var(--purple); color: #fff; }
+#game[open] { display: flex; flex-direction: column; }
+#game::backdrop { background: rgb(29 20 38 / .8); }
+#game h2 { margin: 0 5.5rem .75rem 0; font-size: clamp(1.6rem, 6vw, 2rem); }
+#game .close { position: absolute; top: 1.25rem; right: 1.25rem; }
+#game .status { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+#game .sound { flex: none; padding: .3rem .7rem; background: none; border: 2px solid #fff; color: #fff; font-size: .9rem; }
+#game .score { min-height: 3.2em; margin: 0; font-variant-numeric: tabular-nums; }
+#game .board { position: relative; flex: 1; overflow: hidden; background: #23103a; border-radius: .4rem .4rem 0 0; }
+#game .row { position: absolute; top: 0; display: flex; justify-content: space-between; gap: .5rem; padding: .6rem; background: var(--lilac); font-size: clamp(.8rem, 2.5vw, .95rem); font-weight: 600; white-space: nowrap; touch-action: manipulation; user-select: none; }
+#game .message { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .5rem; padding: 1.5rem; text-align: center; }
+#game .message[hidden] { display: none; }
+#game .database { max-width: none; margin: 0; padding: .6rem; border-radius: 0 0 .4rem .4rem; background: #b98ae6; color: var(--ink); font-weight: 800; text-align: center; }
+
 /* Wider screens */
 @media (min-width: 44rem) {
   main { display: grid; grid-template-columns: 1fr 1fr; }
@@ -150,9 +170,12 @@ article + article { margin-top: 4rem; }
   #hobbies .play .ready { animation: ready 1s step-end infinite; }
   #hobbies .play .punch { animation: punch 1s step-end infinite; }
   #hobbies .play .jump { animation: jump 1s ease-out infinite; }
+  /* Always on: the computer mouse nudges every 3 seconds, as a hint to click for the game */
+  .mouse { animation: nudge 3s step-end infinite; }
 }
 @keyframes lift { 50% { transform: translateY(-1.75rem); } }
 @keyframes hide { 0% { opacity: 0; } }
 @keyframes ready { 0%, 75% { opacity: 1; } 40% { opacity: 0; } }
 @keyframes punch { 0%, 75% { opacity: 0; } 40% { opacity: 1; } }
 @keyframes jump { 0%, 80%, 100% { transform: none; } 40% { transform: translateY(-3px); } }
+@keyframes nudge { 0%, 80%, 95% { transform: none; } 70%, 85% { transform: translate(1px, -1px); } }
