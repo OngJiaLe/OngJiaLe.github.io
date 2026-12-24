@@ -18,6 +18,7 @@ p{max-width:40rem;margin-bottom:.75rem}dt{font-weight:800;font-size:1.25rem;line
 @media(min-width:44rem){#work dl{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;grid-auto-flow:column;column-gap:2.5rem}#work dd{margin-bottom:0}
 main{display:grid;grid-template-columns:1fr 1fr}main>section{grid-column:1/-1}#qualifications{grid-column:1;padding-right:2.5rem}#achievements{grid-column:2;padding-left:2.5rem}}
 @media(min-width:62rem){article{display:grid;grid-template-columns:1.25fr 1fr;column-gap:3rem;align-content:start}article>*{grid-column:2}article>:first-child{grid-column:1;grid-row:1/9}h3{margin-top:0}}
+#work h3{margin:2.5rem 0 .75rem;font-size:1.25rem;font-stretch:100%}#work ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}#work li{background:#fff;padding:.35rem .9rem;border-radius:.4rem;font-weight:600}
 #experience dd{max-width:40rem}#experience ul{margin:.75rem 0 0;padding-left:1.25rem}#experience li+li{margin-top:.5rem}
 /* Hobby pictures move while they have the play class: see the script in index.html */
 #hobbies svg{overflow:visible}.ready,.punch{opacity:0}
