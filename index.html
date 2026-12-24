@@ -297,17 +297,17 @@
 </main>
 <script>
 // Hobby pictures: play while hovered with a mouse. On touch screens, play one after another
-// for 3 seconds each when scrolled into view; tapping one plays it again.
+// for 2 seconds each when scrolled into view; tapping one plays it again.
 {
   const items = [...document.querySelectorAll('#hobbies li')];
   let timer;
   const only = li => { clearTimeout(timer); items.forEach(i => i.classList.toggle('play', i === li)); };
-  const from = n => { only(items[n]); if (items[n]) timer = setTimeout(from, 3000, n + 1); };
+  const from = n => { only(items[n]); if (items[n]) timer = setTimeout(from, 2000, n + 1); };
   if (matchMedia('(hover: hover)').matches) {
     items.forEach(li => { li.onmouseenter = () => only(li); li.onmouseleave = () => only(); });
   } else {
     new IntersectionObserver(([e]) => e.isIntersecting ? from(0) : only(), { threshold: 0.6 }).observe(document.querySelector('#hobbies ul'));
-    items.forEach(li => { li.onclick = () => { only(); void li.offsetWidth; only(li); timer = setTimeout(only, 3000); }; });
+    items.forEach(li => { li.onclick = () => { only(); void li.offsetWidth; only(li); timer = setTimeout(only, 2000); }; });
   }
 }
 </script>
