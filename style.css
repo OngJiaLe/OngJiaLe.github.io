@@ -72,7 +72,8 @@ header {
 #work li { padding: .35rem .9rem; border-radius: .4rem; background: #fff; font-weight: 600; }
 
 /* Experience */
-#experience dd { max-width: 40rem; }
+#experience dl > div + div { margin-top: 1.5rem; }
+#experience dd { max-width: 40rem; margin-bottom: 0; }
 #experience ul { margin: .75rem 0 0; padding-left: 1.25rem; }
 #experience li + li { margin-top: .5rem; }
 
@@ -154,6 +155,13 @@ html:has(#game[open]) { overflow: hidden; }
   header { grid-template-columns: 1fr 1.05fr; }
 }
 @media (min-width: 62rem) {
+  /* Two equal halves, so the right side lines up with Achievements */
+  #about, #experience dl > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; }
+  #experience dl > div { grid-template-rows: auto 1fr; }
+  #experience dt, #experience dd { grid-column: 1; }
+  #experience dd:has(ul) { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+  #experience dd ul { margin-top: 0; }
+  #experience dl > div + div { margin-top: 2.5rem; }
   article { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 3rem; align-content: start; }
   article > * { grid-column: 2; }
   article > :first-child { grid-column: 1; grid-row: 1 / 9; }
