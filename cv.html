@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Source for cv.pdf. To update: edit, open in Chrome, print to PDF without headers and footers. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jay Ong, Software Developer: CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { max-width: 210mm; margin: auto; padding: 11mm 17mm; font: 10pt/1.42 Archivo, Arial, sans-serif; color: #1d1426; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 32pt; font-weight: 900; font-stretch: 75%; line-height: 1; word-spacing: .12em; color: #4b2a6b; }
+.lead { margin: 2mm 0; font-size: 12.5pt; font-weight: 600; }
+h2 { margin: 4.5mm 0 1.5mm; padding-bottom: 1mm; border-bottom: 1.5pt solid #4b2a6b; font-size: 14pt; font-weight: 800; font-stretch: 85%; line-height: 1.2; color: #4b2a6b; }
+h3 { font-size: 11pt; font-weight: 700; }
+h3 + p { margin-bottom: 1mm; }
+.row { display: flex; justify-content: space-between; gap: 5mm; }
+.row > :last-child { flex: none; }
+.meta { color: #5c5266; }
+ul { padding-left: 5mm; }
+li { margin-top: .8mm; }
+.project + .project, .role { margin-top: 2mm; }
+a { color: #5b2f88; }
+</style>
+</head>
+<body>
+<h1>Jay Ong</h1>
+<p class="lead">Software Developer working with Elixir, Phoenix and PostgreSQL</p>
+<p>Bayan Lepas, Pulau Pinang. Open to remote work.</p>
+<p><a href="mailto:jayong07042000@outlook.com">jayong07042000@outlook.com</a> | <a href="https://ongjiale.github.io/">ongjiale.github.io</a> | <a href="https://github.com/OngJiaLe">github.com/OngJiaLe</a> | <a href="https://www.linkedin.com/in/jia-le-ong-5b18571b4">LinkedIn</a></p>
+
+<h2>Profile</h2>
+<p>Software developer who builds features that clients ask for, improves performance, cuts the cost of database queries, and debugs failures. Interested in software architecture, scalable backend systems, automation and AI.</p>
+
+<h2>Skills</h2>
+<p><strong>Backend:</strong> Elixir, Phoenix Framework, Phoenix LiveView, PostgreSQL, Oban (background jobs)</p>
+<p><strong>Testing and tools:</strong> ExUnit, Insomnia (API testing), Git, AI tools including Claude</p>
+
+<h2>Experience</h2>
+<div class="row"><h3>Software Developer</h3><p class="meta">February 2023 to present</p></div>
+<p class="meta">Radionyx Sdn Bhd (formerly Radical Labs Sdn Bhd)</p>
+<ul>
+<li>Main contributor to the integration module, which lets clients import data and track their inventory.</li>
+<li>Added import logs that show users why an import failed. Errors used to appear only in the server logs, so users had to contact a developer to find out.</li>
+<li>Wrote the architecture design for the import logs: scope, flow chart, sequence and state diagrams, implementation steps, and acceptance criteria.</li>
+<li>Helped make CSV imports faster by looking up all the products in one database query, instead of running one query for every row in the file.</li>
+<li>Investigate and fix the errors that clients report.</li>
+<li>Joined as a degree intern (February to July 2023) and received a job offer in May 2023.</li>
+</ul>
+<div class="row role"><h3>Diploma Intern</h3><p class="meta">October to December 2020</p></div>
+<p class="meta">Radical Labs Sdn Bhd (now Radionyx Sdn Bhd)</p>
+
+<h2>Projects</h2>
+<div class="project">
+<div class="row"><h3>Data Integrator</h3><p><a href="https://github.com/OngJiaLe/data_integrator">github.com/OngJiaLe/data_integrator</a></p></div>
+<p class="meta">Elixir, Phoenix LiveView, Oban, PostgreSQL</p>
+<p>Upload a CSV of products and watch the import run. Each row creates or updates a product, and every row gets a log entry, so one bad price doesn't stop the rest of the file.</p>
+</div>
+<div class="project">
+<div class="row"><h3>Listening Receipt</h3><p><a href="https://github.com/OngJiaLe/my-monthly-spotify">github.com/OngJiaLe/my-monthly-spotify</a></p></div>
+<p>Turns a user's top 10 Spotify tracks into a receipt image to share, in 12 designs. Runs entirely in the browser.</p>
+</div>
+
+<h2>Education</h2>
+<div class="row"><h3>Bachelor's Degree in Software Engineering (Honours), with Merit</h3><p class="meta">Graduated 2024</p></div>
+<p class="meta">Tunku Abdul Rahman University of Management and Technology (TAR UMT), Penang Branch</p>
+<div class="row role"><h3>Diploma in Computer Science</h3><p class="meta">Completed 2021</p></div>
+<p class="meta">TAR UMT, Penang Branch</p>
+
+<h2>Achievements</h2>
+<div class="row"><p><strong>Kumite Judge B</strong>, Malaysia Karate Federation (MAKAF) referee qualification</p><p class="meta">November 2026</p></div>
+<div class="row"><p><strong>Shodan in karate</strong>, first-degree black belt</p><p class="meta">August 2018</p></div>
+</body>
+</html>
