@@ -117,4 +117,18 @@
       </ul>
     </section>
   </main>
+<script>
+// Hobby pictures: play while hovered with a mouse; on touch screens, play when scrolled into view or tapped.
+{
+  const play = li => { li.classList.remove('play'); void li.offsetWidth; li.classList.add('play'); };
+  const stop = li => li.classList.remove('play');
+  const items = document.querySelectorAll('#hobbies li');
+  if (matchMedia('(hover: hover)').matches) {
+    items.forEach(li => { li.onmouseenter = () => play(li); li.onmouseleave = () => stop(li); });
+  } else {
+    const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)), { threshold: 0.6 });
+    items.forEach(li => { seen.observe(li); li.onclick = () => play(li); });
+  }
+}
+</script>
 </body></html>
